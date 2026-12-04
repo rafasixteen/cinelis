@@ -10,11 +10,11 @@ infra/
 ├── prod/
 │   ├── compose.yml       # Production services
 │   └── Caddyfile         # HTTPS routing
-├── docker/
-│   ├── caddy/Dockerfile
-│   └── php-fpm/
-│       ├── Dockerfile
-│       └── entrypoint.sh
+├── caddy/
+│   └── Dockerfile
+├── php-fpm/
+│   ├── Dockerfile
+│   └── entrypoint.sh
 └── Taskfile.yml
 ```
 

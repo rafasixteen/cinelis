@@ -43,7 +43,7 @@ services:
                 condition: service_healthy
         build:
             context: ../..
-            dockerfile: infra/docker/php-fpm/Dockerfile
+            dockerfile: infra/php-fpm/Dockerfile
             args:
                 APP_DIRECTORY: api
                 COMPOSER_DEV_DEPENDENCIES: 'true'
@@ -59,7 +59,7 @@ services:
                 - action: rebuild
                   path: ../../composer.lock
                 - action: rebuild
-                  path: ../docker/php-fpm/Dockerfile
+                  path: ../php-fpm/Dockerfile
 
     backoffice:
         container_name: cinelis-dev-backoffice
@@ -83,7 +83,7 @@ services:
                 condition: service_healthy
         build:
             context: ../..
-            dockerfile: infra/docker/php-fpm/Dockerfile
+            dockerfile: infra/php-fpm/Dockerfile
             args:
                 APP_DIRECTORY: backoffice
                 COMPOSER_DEV_DEPENDENCIES: 'true'
@@ -100,7 +100,7 @@ services:
                 - action: rebuild
                   path: ../../composer.lock
                 - action: rebuild
-                  path: ../docker/php-fpm/Dockerfile
+                  path: ../php-fpm/Dockerfile
 
     frontoffice:
         container_name: cinelis-dev-frontoffice
@@ -123,7 +123,7 @@ services:
                 condition: service_healthy
         build:
             context: ../..
-            dockerfile: infra/docker/php-fpm/Dockerfile
+            dockerfile: infra/php-fpm/Dockerfile
             args:
                 APP_DIRECTORY: frontoffice
                 COMPOSER_DEV_DEPENDENCIES: 'true'
@@ -140,7 +140,7 @@ services:
                 - action: rebuild
                   path: ../../composer.lock
                 - action: rebuild
-                  path: ../docker/php-fpm/Dockerfile
+                  path: ../php-fpm/Dockerfile
 
     console:
         container_name: cinelis-dev-console
@@ -161,7 +161,7 @@ services:
                 condition: service_healthy
         build:
             context: ../..
-            dockerfile: infra/docker/php-fpm/Dockerfile
+            dockerfile: infra/php-fpm/Dockerfile
             args:
                 APP_DIRECTORY: console
                 COMPOSER_DEV_DEPENDENCIES: 'true'

@@ -37,7 +37,7 @@ RUN mkdir -p \
 	${APP_DIRECTORY}/web/assets \
 	&& chown -R www-data:www-data /var/www/cinelis
 
-COPY infra/docker/php-fpm/entrypoint.sh /usr/local/bin/cinelis-entrypoint
+COPY infra/php-fpm/entrypoint.sh /usr/local/bin/cinelis-entrypoint
 
 RUN chmod +x /usr/local/bin/cinelis-entrypoint
 
