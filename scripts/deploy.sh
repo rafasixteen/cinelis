@@ -107,12 +107,35 @@ compose up -d --wait --remove-orphans \
 # Verify the public routing path, PHP application, and database-backed API together.
 HEALTH_URL="${CADDY_URL}/api/health"
 printf 'Checking application health: %s\n' "$HEALTH_URL"
-curl --fail --silent --show-error \
-	--retry 10 \
-	--retry-all-errors \
-	--retry-delay 2 \
-	"$HEALTH_URL" \
-	> /dev/null
+
+HEALTH_CHECK_ATTEMPTS=15
+HEALTH_CHECK_DELAY=2
+HEALTH_CHECK_PASSED=false
+
+# Compose waits for the container process, but Caddy may need a few more
+# seconds to bind HTTPS and load its internal certificate before accepting requests.
+for ((attempt = 1; attempt <= HEALTH_CHECK_ATTEMPTS; attempt++)); do
+	if curl --fail --silent \
+		--connect-timeout 2 \
+		--max-time 5 \
+		"$HEALTH_URL" \
+		> /dev/null; then
+		HEALTH_CHECK_PASSED=true
+		break
+	fi
+
+	if (( attempt < HEALTH_CHECK_ATTEMPTS )); then
+		sleep "$HEALTH_CHECK_DELAY"
+	fi
+done
+
+if [[ "$HEALTH_CHECK_PASSED" != true ]]; then
+	printf 'Application health check failed after %d attempts.\n' "$HEALTH_CHECK_ATTEMPTS" >&2
+	on_error
+	exit 1
+fi
+
+printf 'Application health check passed.\n'
 
 printf '\nDeployment completed.\n'
 
