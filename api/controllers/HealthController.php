@@ -2,9 +2,7 @@
 
 namespace api\controllers;
 
-use yii\web\Controller;
-
-class HealthController extends Controller
+class HealthController extends ApiController
 {
 	public function actionIndex(): array
 	{
