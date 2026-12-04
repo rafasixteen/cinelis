@@ -53,7 +53,6 @@ class m261112_121000_init_rbac extends Migration
 			$authManager->assignmentTable,
 			'user_id',
 		);
-
 	}
 
 	public function safeDown()
