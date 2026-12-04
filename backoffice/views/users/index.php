@@ -72,6 +72,7 @@ use yii\helpers\Html;
 					foreach (array_keys(Yii::$app->authManager->getAssignments((string) $record->getId())) as $assignment) {
 						if (Yii::$app->authManager->getRole($assignment) !== null) {
 							$role = $assignment;
+
 							break;
 						}
 					}

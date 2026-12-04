@@ -14,6 +14,7 @@ if ($identity !== null) {
 	foreach (array_keys(Yii::$app->authManager->getAssignments((string) $identity->getId())) as $assignment) {
 		if (Yii::$app->authManager->getRole($assignment) !== null) {
 			$role = $assignment;
+
 			break;
 		}
 	}

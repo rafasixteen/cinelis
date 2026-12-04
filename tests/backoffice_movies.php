@@ -13,7 +13,6 @@ use common\models\Movie;
 use common\models\MovieGenre;
 use common\models\User;
 use common\rbac\RbacDefinitions;
-use yii\web\ForbiddenHttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 

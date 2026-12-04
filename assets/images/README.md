@@ -4,24 +4,24 @@ The teal aperture identity replaces the previous red ticket logo. The symbol com
 
 ## Assets
 
-| Asset | Use |
-| --- | --- |
-| `cinelis-logo-light.svg` | Full logo on light surfaces |
-| `cinelis-logo-dark.svg` | Full logo on dark surfaces, including the backoffice sidebar in either theme |
-| `cinelis-logo-light.png` / `cinelis-logo-dark.png` | Matching 1184 × 288 transparent PNG exports |
-| `cinelis-mark-light.svg` / `cinelis-mark-dark.svg` | Standalone 72 × 72 symbol |
-| `logo-preview.html` | Open locally to compare both variants and header-size usage |
-| `legacy/` | Original red logo PNGs, preserved before replacement |
+| Asset                                              | Use                                                                          |
+| -------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `cinelis-logo-light.svg`                           | Full logo on light surfaces                                                  |
+| `cinelis-logo-dark.svg`                            | Full logo on dark surfaces, including the backoffice sidebar in either theme |
+| `cinelis-logo-light.png` / `cinelis-logo-dark.png` | Matching 1184 × 288 transparent PNG exports                                  |
+| `cinelis-mark-light.svg` / `cinelis-mark-dark.svg` | Standalone 72 × 72 symbol                                                    |
+| `logo-preview.html`                                | Open locally to compare both variants and header-size usage                  |
+| `legacy/`                                          | Original red logo PNGs, preserved before replacement                         |
 
 Both full SVGs use the same 296 × 72 view box and identical geometry. All lettering is outlined, so no external fonts are required. Backgrounds and negative spaces are transparent. Use SVG for the application UI. Recommended full-logo height is 36–40 px; use the symbol alone when space is tighter. Preserve the aspect ratio and allow at least half a symbol's width around the lockup.
 
 ## Colors and theme tokens
 
-| Role | Light surface | Dark surface |
-| --- | --- | --- |
-| Symbol / `--primary` | `#0F766E` | `#5EEAD4` |
-| Wordmark | `#161512` | `#F1F0EE` |
-| Primary action text / `--primary-foreground` | `#FFFFFF` | `#161512` |
+| Role                                         | Light surface | Dark surface |
+| -------------------------------------------- | ------------- | ------------ |
+| Symbol / `--primary`                         | `#0F766E`     | `#5EEAD4`    |
+| Wordmark                                     | `#161512`     | `#F1F0EE`    |
+| Primary action text / `--primary-foreground` | `#FFFFFF`     | `#161512`    |
 
 `common/assets/css/layouts/base.css` contains matching values for explicit themes and the system dark preference. The permanent dark sidebar uses `--sidebar-primary: #5EEAD4` in both themes. Surface and semantic status tokens are retained.
 

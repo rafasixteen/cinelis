@@ -24,6 +24,12 @@
             "console\\": "console/"
         }
     },
+    "scripts": {
+        "fmt": [
+            "@php vendor/bin/php-cs-fixer fix",
+            "prettier --write ."
+        ]
+    },
     "config": {
         "process-timeout": 1800,
         "allow-plugins": {
