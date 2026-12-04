@@ -14,7 +14,7 @@ services:
             POSTGRES_USER: ${DB_USER:?Set DB_USER}
             POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
         ports:
-            - 127.0.0.1:5432:${DB_CONTAINER_PORT:?Set DB_CONTAINER_PORT}
+            - 127.0.0.1:${DB_CONTAINER_PORT:?Set DB_CONTAINER_PORT}:${DB_CONTAINER_PORT:?Set DB_CONTAINER_PORT}
         volumes:
             - postgres-data:/var/lib/postgresql
         healthcheck:
@@ -30,11 +30,14 @@ services:
         image: eclipse-mosquitto:2
         restart: unless-stopped
         environment:
+            MQTT_PORT: ${MQTT_PORT:?Set MQTT_PORT}
+            MQTT_WEBSOCKET_PORT: ${MQTT_WEBSOCKET_PORT:?Set MQTT_WEBSOCKET_PORT}
             MQTT_USERNAME: ${MQTT_USERNAME:?Set MQTT_USERNAME}
             MQTT_PASSWORD: ${MQTT_PASSWORD:?Set MQTT_PASSWORD}
         command: /usr/local/bin/cinelis-mosquitto-entrypoint.sh
         expose:
-            - 9001
+            - '${MQTT_PORT:?Set MQTT_PORT}'
+            - '${MQTT_WEBSOCKET_PORT:?Set MQTT_WEBSOCKET_PORT}'
         volumes:
             - mosquitto-data:/mosquitto/data
             - ../mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
@@ -48,14 +51,21 @@ services:
             APP_ENV: development
             YII_DEBUG: '1'
             YII_ENV: dev
+            PHP_FPM_PORT: ${PHP_FPM_PORT:?Set PHP_FPM_PORT}
             DB_HOST: postgres
             DB_PORT: ${DB_CONTAINER_PORT:?Set DB_CONTAINER_PORT}
             DB_NAME: ${DB_NAME:?Set DB_NAME}
             DB_USER: ${DB_USER:?Set DB_USER}
             DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+            MQTT_HOST: mosquitto
+            MQTT_PORT: ${MQTT_PORT:?Set MQTT_PORT}
+            MQTT_USERNAME: ${MQTT_USERNAME:?Set MQTT_USERNAME}
+            MQTT_PASSWORD: ${MQTT_PASSWORD:?Set MQTT_PASSWORD}
         depends_on:
             postgres:
                 condition: service_healthy
+            mosquitto:
+                condition: service_started
         build:
             context: ../..
             dockerfile: infra/php-fpm/Dockerfile
@@ -84,6 +94,7 @@ services:
             APP_ENV: development
             YII_DEBUG: '1'
             YII_ENV: dev
+            PHP_FPM_PORT: ${PHP_FPM_PORT:?Set PHP_FPM_PORT}
             DB_HOST: postgres
             DB_PORT: ${DB_CONTAINER_PORT:?Set DB_CONTAINER_PORT}
             DB_NAME: ${DB_NAME:?Set DB_NAME}
@@ -125,6 +136,7 @@ services:
             APP_ENV: development
             YII_DEBUG: '1'
             YII_ENV: dev
+            PHP_FPM_PORT: ${PHP_FPM_PORT:?Set PHP_FPM_PORT}
             DB_HOST: postgres
             DB_PORT: ${DB_CONTAINER_PORT:?Set DB_CONTAINER_PORT}
             DB_NAME: ${DB_NAME:?Set DB_NAME}
@@ -190,10 +202,8 @@ services:
         image: caddy:2-alpine
         environment:
             CADDY_URL: ${CADDY_URL:?Set CADDY_URL}
-            CADDY_API_UPSTREAM: ${CADDY_API_UPSTREAM:?Set CADDY_API_UPSTREAM}
-            CADDY_BACKOFFICE_UPSTREAM: ${CADDY_BACKOFFICE_UPSTREAM:?Set CADDY_BACKOFFICE_UPSTREAM}
-            CADDY_FRONTOFFICE_UPSTREAM: ${CADDY_FRONTOFFICE_UPSTREAM:?Set CADDY_FRONTOFFICE_UPSTREAM}
-            CADDY_MQTT_UPSTREAM: ${CADDY_MQTT_UPSTREAM:?Set CADDY_MQTT_UPSTREAM}
+            PHP_FPM_PORT: ${PHP_FPM_PORT:?Set PHP_FPM_PORT}
+            MQTT_WEBSOCKET_PORT: ${MQTT_WEBSOCKET_PORT:?Set MQTT_WEBSOCKET_PORT}
         depends_on:
             api:
                 condition: service_started

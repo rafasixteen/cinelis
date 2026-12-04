@@ -54,6 +54,7 @@ return (new Config())
 		'method_argument_space' => [
 			'on_multiline' => 'ensure_fully_multiline',
 		],
+		'no_unused_imports' => true,
 		'no_extra_blank_lines' => [
 			'tokens' => [
 				'break',

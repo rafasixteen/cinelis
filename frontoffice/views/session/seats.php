@@ -1,6 +1,5 @@
 <?php
 
-use common\widgets\Button;
 use frontoffice\data\Catalog;
 use yii\helpers\Html;
 use yii\helpers\Url;

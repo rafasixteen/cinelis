@@ -28,11 +28,14 @@ services:
         image: eclipse-mosquitto:2
         restart: unless-stopped
         environment:
+            MQTT_PORT: ${MQTT_PORT:?Set MQTT_PORT}
+            MQTT_WEBSOCKET_PORT: ${MQTT_WEBSOCKET_PORT:?Set MQTT_WEBSOCKET_PORT}
             MQTT_USERNAME: ${MQTT_USERNAME:?Set MQTT_USERNAME}
             MQTT_PASSWORD: ${MQTT_PASSWORD:?Set MQTT_PASSWORD}
         command: /usr/local/bin/cinelis-mosquitto-entrypoint.sh
         expose:
-            - 9001
+            - '${MQTT_PORT:?Set MQTT_PORT}'
+            - '${MQTT_WEBSOCKET_PORT:?Set MQTT_WEBSOCKET_PORT}'
         volumes:
             - mosquitto-data:/mosquitto/data
             - ../mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
@@ -40,21 +43,28 @@ services:
 
     api:
         container_name: cinelis-api
-        image: ${API_IMAGE:?Set API_IMAGE}
+        image: cinelis-api-php-fpm:prod
         restart: unless-stopped
         working_dir: /var/www/cinelis
         environment:
             APP_ENV: production
             YII_DEBUG: '0'
             YII_ENV: prod
+            PHP_FPM_PORT: ${PHP_FPM_PORT:?Set PHP_FPM_PORT}
             DB_HOST: postgres
             DB_PORT: ${DB_CONTAINER_PORT:?Set DB_CONTAINER_PORT}
             DB_NAME: ${DB_NAME:?Set DB_NAME}
             DB_USER: ${DB_USER:?Set DB_USER}
             DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+            MQTT_HOST: mosquitto
+            MQTT_PORT: ${MQTT_PORT:?Set MQTT_PORT}
+            MQTT_USERNAME: ${MQTT_USERNAME:?Set MQTT_USERNAME}
+            MQTT_PASSWORD: ${MQTT_PASSWORD:?Set MQTT_PASSWORD}
         depends_on:
             postgres:
                 condition: service_healthy
+            mosquitto:
+                condition: service_started
         build:
             context: ../..
             dockerfile: infra/php-fpm/Dockerfile
@@ -67,13 +77,14 @@ services:
 
     backoffice:
         container_name: cinelis-backoffice
-        image: ${BACKOFFICE_IMAGE:?Set BACKOFFICE_IMAGE}
+        image: cinelis-backoffice-php-fpm:prod
         restart: unless-stopped
         working_dir: /var/www/cinelis
         environment:
             APP_ENV: production
             YII_DEBUG: '0'
             YII_ENV: prod
+            PHP_FPM_PORT: ${PHP_FPM_PORT:?Set PHP_FPM_PORT}
             DB_HOST: postgres
             DB_PORT: ${DB_CONTAINER_PORT:?Set DB_CONTAINER_PORT}
             DB_NAME: ${DB_NAME:?Set DB_NAME}
@@ -97,13 +108,14 @@ services:
 
     frontoffice:
         container_name: cinelis-frontoffice
-        image: ${FRONTOFFICE_IMAGE:?Set FRONTOFFICE_IMAGE}
+        image: cinelis-frontoffice-php-fpm:prod
         restart: unless-stopped
         working_dir: /var/www/cinelis
         environment:
             APP_ENV: production
             YII_DEBUG: '0'
             YII_ENV: prod
+            PHP_FPM_PORT: ${PHP_FPM_PORT:?Set PHP_FPM_PORT}
             DB_HOST: postgres
             DB_PORT: ${DB_CONTAINER_PORT:?Set DB_CONTAINER_PORT}
             DB_NAME: ${DB_NAME:?Set DB_NAME}
@@ -128,7 +140,7 @@ services:
     console:
         container_name: cinelis-console
         profiles: [ops]
-        image: ${CONSOLE_IMAGE:?Set CONSOLE_IMAGE}
+        image: cinelis-console-php:prod
         working_dir: /var/www/cinelis
         environment:
             APP_ENV: production
@@ -151,15 +163,13 @@ services:
 
     caddy:
         container_name: cinelis-caddy
-        image: ${CADDY_IMAGE:?Set CADDY_IMAGE}
+        image: cinelis-caddy:prod
         restart: unless-stopped
         environment:
             CADDY_URL: ${CADDY_URL:?Set CADDY_URL}
             CADDY_DEFAULT_SNI: ${CADDY_DEFAULT_SNI:?Set CADDY_DEFAULT_SNI}
-            CADDY_API_UPSTREAM: ${CADDY_API_UPSTREAM:?Set CADDY_API_UPSTREAM}
-            CADDY_BACKOFFICE_UPSTREAM: ${CADDY_BACKOFFICE_UPSTREAM:?Set CADDY_BACKOFFICE_UPSTREAM}
-            CADDY_FRONTOFFICE_UPSTREAM: ${CADDY_FRONTOFFICE_UPSTREAM:?Set CADDY_FRONTOFFICE_UPSTREAM}
-            CADDY_MQTT_UPSTREAM: ${CADDY_MQTT_UPSTREAM:?Set CADDY_MQTT_UPSTREAM}
+            PHP_FPM_PORT: ${PHP_FPM_PORT:?Set PHP_FPM_PORT}
+            MQTT_WEBSOCKET_PORT: ${MQTT_WEBSOCKET_PORT:?Set MQTT_WEBSOCKET_PORT}
         depends_on:
             api:
                 condition: service_started

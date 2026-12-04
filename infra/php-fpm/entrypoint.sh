@@ -7,6 +7,11 @@ if [ "$#" -eq 0 ]; then
 	exit 64
 fi
 
+if [ "$(basename "$1")" = 'php-fpm' ]; then
+	: "${PHP_FPM_PORT:?PHP_FPM_PORT is required for PHP-FPM}"
+	sed -i "s/^listen = .*/listen = ${PHP_FPM_PORT}/" /usr/local/etc/php-fpm.d/docker.conf
+fi
+
 if [ "$(id -u)" -eq 0 ]; then
 	for directory in /var/www/cinelis/*/web/assets; do
 		if [ -d "$directory" ]; then
