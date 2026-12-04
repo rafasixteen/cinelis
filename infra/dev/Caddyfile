@@ -8,6 +8,12 @@
 
 # Route the single local domain through the three PHP-FPM services.
 {$CADDY_URL} {
+	# Proxy MQTT-over-WebSocket clients to the internal broker listener.
+	@mqtt path /mqtt /mqtt/*
+	handle @mqtt {
+		reverse_proxy {$CADDY_MQTT_UPSTREAM}
+	}
+
 	@api path /api /api/*
 	handle @api {
 		root * /var/www/cinelis/api/web

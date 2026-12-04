@@ -25,6 +25,21 @@ services:
             timeout: 5s
             retries: 12
 
+    mosquitto:
+        container_name: cinelis-dev-mosquitto
+        image: eclipse-mosquitto:2
+        restart: unless-stopped
+        environment:
+            MQTT_USERNAME: ${MQTT_USERNAME:?Set MQTT_USERNAME}
+            MQTT_PASSWORD: ${MQTT_PASSWORD:?Set MQTT_PASSWORD}
+        command: /usr/local/bin/cinelis-mosquitto-entrypoint.sh
+        expose:
+            - 9001
+        volumes:
+            - mosquitto-data:/mosquitto/data
+            - ../mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+            - ../mosquitto/entrypoint.sh:/usr/local/bin/cinelis-mosquitto-entrypoint.sh:ro
+
     api:
         container_name: cinelis-dev-api
         image: cinelis-api-php-fpm:dev
@@ -43,7 +58,7 @@ services:
                 condition: service_healthy
         build:
             context: ../..
-            dockerfile: infra/docker/php-fpm/Dockerfile
+            dockerfile: infra/php-fpm/Dockerfile
             args:
                 APP_DIRECTORY: api
                 COMPOSER_DEV_DEPENDENCIES: 'true'
@@ -59,7 +74,7 @@ services:
                 - action: rebuild
                   path: ../../composer.lock
                 - action: rebuild
-                  path: ../docker/php-fpm/Dockerfile
+                  path: ../php-fpm/Dockerfile
 
     backoffice:
         container_name: cinelis-dev-backoffice
@@ -83,7 +98,7 @@ services:
                 condition: service_healthy
         build:
             context: ../..
-            dockerfile: infra/docker/php-fpm/Dockerfile
+            dockerfile: infra/php-fpm/Dockerfile
             args:
                 APP_DIRECTORY: backoffice
                 COMPOSER_DEV_DEPENDENCIES: 'true'
@@ -100,7 +115,7 @@ services:
                 - action: rebuild
                   path: ../../composer.lock
                 - action: rebuild
-                  path: ../docker/php-fpm/Dockerfile
+                  path: ../php-fpm/Dockerfile
 
     frontoffice:
         container_name: cinelis-dev-frontoffice
@@ -123,7 +138,7 @@ services:
                 condition: service_healthy
         build:
             context: ../..
-            dockerfile: infra/docker/php-fpm/Dockerfile
+            dockerfile: infra/php-fpm/Dockerfile
             args:
                 APP_DIRECTORY: frontoffice
                 COMPOSER_DEV_DEPENDENCIES: 'true'
@@ -140,7 +155,7 @@ services:
                 - action: rebuild
                   path: ../../composer.lock
                 - action: rebuild
-                  path: ../docker/php-fpm/Dockerfile
+                  path: ../php-fpm/Dockerfile
 
     console:
         container_name: cinelis-dev-console
@@ -161,7 +176,7 @@ services:
                 condition: service_healthy
         build:
             context: ../..
-            dockerfile: infra/docker/php-fpm/Dockerfile
+            dockerfile: infra/php-fpm/Dockerfile
             args:
                 APP_DIRECTORY: console
                 COMPOSER_DEV_DEPENDENCIES: 'true'
@@ -178,12 +193,15 @@ services:
             CADDY_API_UPSTREAM: ${CADDY_API_UPSTREAM:?Set CADDY_API_UPSTREAM}
             CADDY_BACKOFFICE_UPSTREAM: ${CADDY_BACKOFFICE_UPSTREAM:?Set CADDY_BACKOFFICE_UPSTREAM}
             CADDY_FRONTOFFICE_UPSTREAM: ${CADDY_FRONTOFFICE_UPSTREAM:?Set CADDY_FRONTOFFICE_UPSTREAM}
+            CADDY_MQTT_UPSTREAM: ${CADDY_MQTT_UPSTREAM:?Set CADDY_MQTT_UPSTREAM}
         depends_on:
             api:
                 condition: service_started
             backoffice:
                 condition: service_started
             frontoffice:
+                condition: service_started
+            mosquitto:
                 condition: service_started
         ports:
             - 127.0.0.1:${CADDY_HTTP_PORT:?Set CADDY_HTTP_PORT}:80
@@ -199,6 +217,7 @@ services:
 
 volumes:
     postgres-data:
+    mosquitto-data:
     cinelis-api-assets:
     cinelis-api-runtime:
     cinelis-backoffice-assets:
