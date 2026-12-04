@@ -17,13 +17,13 @@
 	# Proxy MQTT-over-WebSocket clients to the internal broker listener.
 	@mqtt path /mqtt /mqtt/*
 	handle @mqtt {
-		reverse_proxy {$CADDY_MQTT_UPSTREAM}
+		reverse_proxy mosquitto:{$MQTT_WEBSOCKET_PORT}
 	}
 
 	@api path /api /api/*
 	handle @api {
 		root * /var/www/cinelis/api/web
-		php_fastcgi {$CADDY_API_UPSTREAM} {
+		php_fastcgi api:{$PHP_FPM_PORT} {
 			root /var/www/cinelis/api/web
 			# Tell Yii that the API is mounted below /api at the public domain.
 			header_up X-Forwarded-Prefix /api
@@ -43,7 +43,7 @@
 	# Keep /admin on dynamic requests so Yii can generate /admin/... links.
 	handle @admin {
 		root * /var/www/cinelis/backoffice/web
-		php_fastcgi {$CADDY_BACKOFFICE_UPSTREAM} {
+		php_fastcgi backoffice:{$PHP_FPM_PORT} {
 			root /var/www/cinelis/backoffice/web
 			# Tell Yii that the backoffice is mounted below /admin.
 			header_up X-Forwarded-Prefix /admin
@@ -54,7 +54,7 @@
 	# Any path not claimed above belongs to the public frontoffice.
 	handle {
 		root * /var/www/cinelis/frontoffice/web
-		php_fastcgi {$CADDY_FRONTOFFICE_UPSTREAM} {
+		php_fastcgi frontoffice:{$PHP_FPM_PORT} {
 			root /var/www/cinelis/frontoffice/web
 		}
 		file_server
