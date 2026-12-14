@@ -9,11 +9,11 @@
         const money = (value) =>
             new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(value);
         const update = () => {
-            const selected = seats
-                .filter((seat) => seat.getAttribute('aria-pressed') === 'true')
-                .map((seat) => seat.dataset.seat);
+            const chosen = seats.filter((seat) => seat.getAttribute('aria-pressed') === 'true');
+            const selected = chosen.map((seat) => seat.dataset.seat);
+            const labels = chosen.map((seat) => seat.dataset.label);
             summary.textContent = selected.length
-                ? `Lugares ${selected.join(', ')} · ${selected.length} ${selected.length === 1 ? 'bilhete' : 'bilhetes'} × ${money(Number(picker.dataset.price))}`
+                ? `Lugares ${labels.join(', ')} · ${selected.length} ${selected.length === 1 ? 'bilhete' : 'bilhetes'} × ${money(Number(picker.dataset.price))}`
                 : 'Selecione pelo menos um lugar.';
             total.textContent = money(selected.length * Number(picker.dataset.price));
             const url = new URL(picker.dataset.checkoutUrl, window.location.origin);
@@ -25,7 +25,7 @@
             seat.addEventListener('click', () => {
                 const selected = seat.getAttribute('aria-pressed') !== 'true';
                 seat.setAttribute('aria-pressed', String(selected));
-                seat.textContent = selected ? '✓' : seat.dataset.seat.slice(1);
+                seat.textContent = selected ? '✓' : seat.dataset.number;
                 update();
             }),
         );

@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 
 /** @var yii\web\View $this */
+/** @var list<common\models\Order> $orders */
 /** @var common\models\User $identity */
 
 $this->title = 'A minha conta';
@@ -10,7 +11,7 @@ $this->title = 'A minha conta';
 
 <header class="page-heading">
 	<h1>A minha conta</h1>
-	<p>Uma conta de demonstração para explorar o CineLis.</p>
+	<p>Os seus dados e as suas compras no CineLis.</p>
 </header>
 <section class="panel profile">
 	<span class="avatar" aria-hidden="true"><?= Html::encode(mb_strtoupper(mb_substr($identity->username, 0, 2))) ?></span>
@@ -29,7 +30,7 @@ $this->title = 'A minha conta';
 		],
 	) ?>
 </div>
-<?= $this->render('../components/history') ?>
+<?= $this->render('../components/history', ['orders' => $orders]) ?>
 <div class="account-actions">
 	<?= Html::beginForm(['/account/logout'], 'post') ?>
 		<?= Html::submitButton('Terminar sessão', ['class' => 'ui-button ui-button--secondary']) ?>

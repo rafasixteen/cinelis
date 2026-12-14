@@ -70,6 +70,13 @@
         cursor: not-allowed;
     }
 
+    /* Temporarily reserved by another customer (seat_holds). */
+    .seat.is-held,
+    .seat-legend .is-held {
+        background: transparent;
+        border-style: dashed;
+    }
+
     .seat-legend {
         display: flex;
         flex-wrap: wrap;

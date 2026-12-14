@@ -18,6 +18,12 @@
         background: var(--poster-background);
     }
 
+    .poster--image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
     .poster-art {
         position: relative;
         height: 72%;

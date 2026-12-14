@@ -4,7 +4,7 @@ use common\widgets\Button;
 use yii\helpers\Html;
 
 /** @var yii\web\View $this */
-/** @var array $movie */
+/** @var common\models\Movie $movie */
 ?>
 
 <article class="movie-card">
@@ -17,7 +17,7 @@ use yii\helpers\Html;
 		),
 		[
 			'/movie/view',
-			'id' => $movie['id'],
+			'id' => $movie->id,
 		],
 		[
 			'tabindex' => '-1',
@@ -26,26 +26,26 @@ use yii\helpers\Html;
 	) ?>
 	<h3>
 		<?= Html::a(
-			Html::encode($movie['title']),
+			Html::encode($movie->title),
 			[
 				'/movie/view',
-				'id' => $movie['id'],
+				'id' => $movie->id,
 			],
 		) ?>
 	</h3>
-	<p class="muted"><?= $movie['rating'] ?>
-· <?= $movie['duration'] ?>
+	<p class="muted"><?= Html::encode($movie->age_rating ?: 'Sem classificação') ?>
+· <?= $movie->duration_minutes ?>
 min</p>
 	<?= Button::widget([
 		'tag' => 'a',
 		'label' => 'Ver sessões',
 		'url' => [
 			'/movie/view',
-			'id' => $movie['id'],
+			'id' => $movie->id,
 		],
 		'variant' => 'secondary',
 		'options' => [
-			'aria-label' => 'Ver sessões de '.$movie['title'],
+			'aria-label' => 'Ver sessões de '.$movie->title,
 		],
 	]) ?>
 </article>

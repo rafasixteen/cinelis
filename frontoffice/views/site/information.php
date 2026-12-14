@@ -57,7 +57,7 @@ $this->title = [
 		</details>
 		<details>
 			<summary>Os bilhetes são reais?</summary>
-			<p>Esta é uma demonstração do CineLis. Os lugares, pagamentos, contas e bilhetes são exemplos e não são guardados.</p>
+			<p>Sim. Cada compra fica guardada na sua conta e gera um bilhete com um código único. Nesta versão do projeto o pagamento é simulado e não é cobrado qualquer valor.</p>
 		</details>
 		<details>
 			<summary>Onde encontro os meus bilhetes?</summary>
@@ -67,13 +67,13 @@ $this->title = [
 					'Os meus bilhetes',
 					['/ticket/index'],
 				) ?>
-para explorar os exemplos de bilhetes.
+depois de iniciar sessão para ver todos os bilhetes que comprou.
 			</p>
 		</details>
 
 	<?php else: ?>
-		<h2>Privacidade nesta demonstração</h2>
-		<p>Os filmes, sessões, contas e compras apresentados são dados fictícios. Os formulários de demonstração não enviam nem guardam os dados introduzidos.</p>
+		<h2>Privacidade</h2>
+		<p>Guardamos os dados da sua conta (nome de utilizador e email) e as suas compras e bilhetes, para que os possa consultar. Os dados de pagamento introduzidos não são guardados.</p>
 		<p>A preferência de tema é guardada apenas no seu navegador. Esta aplicação usa cookies técnicos necessários ao funcionamento do Yii.</p>
 		<p>
 			Para esclarecer uma dúvida, consulte a
