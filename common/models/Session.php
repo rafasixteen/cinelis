@@ -173,4 +173,58 @@ class Session extends \yii\db\ActiveRecord
 	{
 		$this->status = self::STATUS_CANCELLED;
 	}
+
+	/**
+	 * Scheduled sessions that have not started yet.
+	 * `starts_at` is stored in the cinema's local time (Europe/Lisbon).
+	 */
+	public static function findAvailable(): \yii\db\ActiveQuery
+	{
+		$now = new \DateTimeImmutable('now', new \DateTimeZone('Europe/Lisbon'));
+
+		return self::find()
+			->andWhere(['sessions.status' => self::STATUS_SCHEDULED])
+			->andWhere(['>=', 'sessions.starts_at', $now->format('Y-m-d H:i:s')])
+			->orderBy(['sessions.starts_at' => SORT_ASC]);
+	}
+
+	/**
+	 * Seats sold for this session (a ticket exists).
+	 *
+	 * @return list<string>
+	 */
+	public function soldSeatIds(): array
+	{
+		return array_map('strval', Ticket::find()->select('seat_id')->where(['session_id' => $this->id])->column());
+	}
+
+	/**
+	 * Seats temporarily reserved by another user during their purchase.
+	 * Expired holds are ignored, so those seats become free again.
+	 *
+	 * @return list<string>
+	 */
+	public function heldSeatIds(?string $exceptUserId = null): array
+	{
+		$query = SeatHold::find()
+			->select('seat_id')
+			->where(['session_id' => $this->id])
+			->andWhere(['>', 'expires_at', gmdate('Y-m-d H:i:s')]);
+
+		if ($exceptUserId !== null) {
+			$query->andWhere(['<>', 'user_id', $exceptUserId]);
+		}
+
+		return array_map('strval', $query->column());
+	}
+
+	/**
+	 * Seats that cannot be chosen: sold, or held by another user.
+	 *
+	 * @return list<string>
+	 */
+	public function unavailableSeatIds(?string $userId = null): array
+	{
+		return array_values(array_unique([...$this->soldSeatIds(), ...$this->heldSeatIds($userId)]));
+	}
 }

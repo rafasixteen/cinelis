@@ -3,14 +3,16 @@
 namespace frontoffice\controllers;
 
 use common\models\LoginForm;
+use common\models\Order;
 use common\models\User;
 use common\rbac\RbacDefinitions;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
+use yii\web\Controller;
 use yii\web\Response;
 
-final class AccountController extends PreviewController
+final class AccountController extends Controller
 {
 	public function behaviors(): array
 	{
@@ -44,7 +46,13 @@ final class AccountController extends PreviewController
 
 	public function actionIndex(): string
 	{
-		return $this->render('index', ['identity' => Yii::$app->user->identity]);
+		return $this->render(
+			'index',
+			[
+				'identity' => Yii::$app->user->identity,
+				'orders' => $this->orders(),
+			],
+		);
 	}
 
 	public function actionLogin(): Response|string
@@ -54,7 +62,7 @@ final class AccountController extends PreviewController
 		if (Yii::$app->request->isPost
 			&& $model->load(Yii::$app->request->post())
 			&& $model->login()) {
-			return $this->redirect(['/account/index']);
+			return $this->goBack(['/account/index']);
 		}
 
 		return $this->render(
@@ -84,7 +92,7 @@ final class AccountController extends PreviewController
 				$authManager->assign($customerRole, (string) $model->getId());
 				Yii::$app->user->login($model, 30 * 24 * 60 * 60);
 
-				return $this->redirect(['/account/index']);
+				return $this->goBack(['/account/index']);
 			}
 		}
 
@@ -100,7 +108,10 @@ final class AccountController extends PreviewController
 
 	public function actionHistory(): string
 	{
-		return $this->render('history');
+		return $this->render(
+			'history',
+			['orders' => $this->orders()],
+		);
 	}
 
 	public function actionRecover(): string
@@ -113,5 +124,15 @@ final class AccountController extends PreviewController
 		Yii::$app->user->logout();
 
 		return $this->redirect(['/home/index']);
+	}
+
+	/** @return list<Order> The signed-in user's orders, newest first. */
+	private function orders(): array
+	{
+		return Order::find()
+			->where(['user_id' => Yii::$app->user->id])
+			->with(['tickets.session.movie'])
+			->orderBy(['created_at' => SORT_DESC])
+			->all();
 	}
 }

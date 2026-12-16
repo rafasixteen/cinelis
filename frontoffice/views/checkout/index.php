@@ -1,70 +1,69 @@
 <?php
 
-use frontoffice\data\Catalog;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
 /** @var yii\web\View $this */
-/** @var array $session */
-/** @var array $seats */
+/** @var common\models\Session $session */
+/** @var list<common\models\Seat> $seats */
+/** @var string $expiresAt When the seat hold ends (UTC, Y-m-d H:i:s) */
 
 $this->title = 'Resumo da compra';
-$movie = $session['movie'];
-$total = count($seats) * $session['price'];
+$heldUntil = (new DateTimeImmutable($expiresAt, new DateTimeZone('UTC')))
+	->setTimezone(new DateTimeZone('Europe/Lisbon'))
+	->format('H:i');
+$price = (float) $session->price;
+$total = count($seats) * $price;
+$money = static fn (float $amount): string => number_format($amount, 2, ',', ' ').' €';
+$labels = array_map(static fn ($seat): string => $seat->row.$seat->number, $seats);
+$seatIds = array_map(static fn ($seat): string => (string) $seat->id, $seats);
 ?>
 
 <header class="page-heading">
 	<h1>Resumo da compra</h1>
 	<p>2 de 3 · Confirme os detalhes e escolha como pagar.</p>
 </header>
+<p class="notice notice--info" role="status">
+	Os seus lugares estão reservados até às <strong><?= $heldUntil ?></strong>.
+	Se não concluir o pagamento até lá, voltam a ficar disponíveis para outros clientes.
+</p>
 <div class="checkout-grid">
 	<section class="panel order-summary">
 		<div class="order-movie">
 			<div class="order-poster">
-		<?= $this->render(
-			'../components/poster',
-			compact('movie'),
-		) ?>
+				<?= $this->render('../components/poster', ['movie' => $session->movie]) ?>
 			</div>
 			<div>
-				<h2><?= Html::encode($movie['title']) ?>
-				</h2>
+				<h2><?= Html::encode($session->movie->title) ?></h2>
 				<p class="muted">
-					<?= Catalog::date($session['date']) ?>
-· <?= $session['time'] ?>
+					<?= date('d/m/Y · H:i', strtotime($session->starts_at)) ?>
 					<br>
-					<?= $session['room'] ?>
-· Lugares <?= Html::encode(implode(', ', $seats)) ?: 'por selecionar' ?>
+					<?= Html::encode($session->room->name) ?>
+					· Lugares <?= $labels ? Html::encode(implode(', ', $labels)) : 'por selecionar' ?>
 					<br>
-					<?= count($seats) ?>
-bilhetes × <?= Catalog::money($session['price']) ?>
+					<?= count($seats) ?> <?= count($seats) === 1 ? 'bilhete' : 'bilhetes' ?> × <?= $money($price) ?>
 				</p>
 			</div>
 		</div>
 		<div class="total">
 			<span>Total</span>
-			<strong><?= Catalog::money($total) ?>
-			</strong>
+			<strong><?= $money($total) ?></strong>
 		</div>
 		<?= Html::a(
 			'Alterar lugares',
-			[
-				'/session/seats',
-				'id' => $session['id'],
-				'seats' => implode(',', $seats),
-			],
+			['/session/seats', 'id' => $session->id, 'seats' => implode(',', $seatIds)],
 			['class' => 'text-link'],
 		) ?>
 	</section>
 	<section class="panel payment">
 		<h2>Pagamento</h2>
-		<form data-demo-form novalidate method="post" action="<?= Url::to(
-			['/checkout/index'],
-		) ?>
-">
+		<form method="post" action="<?= Url::to(['/checkout/index']) ?>">
+			<?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
+			<?= Html::hiddenInput('session', $session->id) ?>
+			<?= Html::hiddenInput('seats', implode(',', $seatIds)) ?>
 			<div class="ui-field">
 				<label for="payment-method">Método de pagamento</label>
-				<select class="ui-select" id="payment-method" data-payment-method>
+				<select class="ui-select" id="payment-method" name="method" data-payment-method>
 					<option value="mbway">MB WAY</option>
 					<option value="card">Cartão bancário</option>
 				</select>
@@ -74,24 +73,13 @@ bilhetes × <?= Catalog::money($session['price']) ?>
 				<input class="ui-input" id="payment-phone" type="tel" autocomplete="tel" placeholder="912 345 678">
 			</div>
 			<div class="ui-field" data-payment-card hidden>
-				<label for="payment-card">Número do cartão (demonstração)</label>
+				<label for="payment-card">Número do cartão</label>
 				<input class="ui-input" id="payment-card" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000">
 			</div>
-			<p class="note">Demonstração: não é efetuado qualquer pagamento.</p>
-			<button class="ui-button ui-button--primary" type="submit" data-demo-action <?= !$seats ? 'disabled' : '' ?>
->
-				Pagar <?= Catalog::money($total) ?>
+			<p class="note">O pagamento é simulado: a compra e os bilhetes ficam guardados, mas não é cobrado qualquer valor.</p>
+			<button class="ui-button ui-button--primary" type="submit" <?= !$seats ? 'disabled' : '' ?>>
+				Pagar <?= $money($total) ?>
 			</button>
 		</form>
 	</section>
-</div>
-<div class="preview-link">
-		<?= Html::a(
-			'Ver exemplo de confirmação e bilhete',
-			['/checkout/confirmation'],
-			[
-				'class' => 'text-link',
-			],
-		) ?>
-	<span class="note">Pré-visualização independente da compra.</span>
 </div>

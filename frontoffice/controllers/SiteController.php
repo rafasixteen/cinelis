@@ -2,8 +2,34 @@
 
 namespace frontoffice\controllers;
 
-final class SiteController extends PreviewController
+use common\rbac\RbacDefinitions;
+use yii\filters\AccessControl;
+use yii\filters\VerbFilter;
+use yii\web\Controller;
+
+final class SiteController extends Controller
 {
+	public function behaviors(): array
+	{
+		return [
+			'access' => [
+				'class' => AccessControl::class,
+				'rules' => [
+					[
+						'allow' => true,
+						'roles' => [RbacDefinitions::PERMISSION_FRONT_OFFICE_VIEW],
+					],
+				],
+			],
+			'verbs' => [
+				'class' => VerbFilter::class,
+				'actions' => [
+					'*' => ['GET', 'HEAD'],
+				],
+			],
+		];
+	}
+
 	public function actions(): array
 	{
 		return [

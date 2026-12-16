@@ -2,24 +2,34 @@
 
 use yii\helpers\Html;
 
-/** @var array $movie */
+/** @var common\models\Movie $movie */
+
+// Illustrated poster used when the movie has no poster image.
+$arts = ['sun', 'waves', 'orbit'];
+$art = $arts[crc32((string) $movie->id) % count($arts)];
 ?>
 
-<div
-	class="poster poster--<?= Html::encode($movie['art']) ?>
-"
-	role="img"
-	aria-label="Cartaz ilustrado de <?= Html::encode($movie['title']) ?>
-"
->
-	<div class="poster-art" aria-hidden="true">
-		<i></i>
-		<b></b>
-		<span></span>
+<?php if ($movie->poster_url): ?>
+	<div class="poster poster--image">
+		<?= Html::img($movie->poster_url, [
+			'alt' => 'Cartaz de '.$movie->title,
+			'loading' => 'lazy',
+		]) ?>
 	</div>
-	<div class="poster-type">
-		<span>CINELIS</span>
-		<strong><?= Html::encode(mb_strtoupper($movie['title'])) ?>
-		</strong>
+<?php else: ?>
+	<div
+		class="poster poster--<?= $art ?>"
+		role="img"
+		aria-label="Cartaz ilustrado de <?= Html::encode($movie->title) ?>"
+	>
+		<div class="poster-art" aria-hidden="true">
+			<i></i>
+			<b></b>
+			<span></span>
+		</div>
+		<div class="poster-type">
+			<span>CINELIS</span>
+			<strong><?= Html::encode(mb_strtoupper($movie->title)) ?></strong>
+		</div>
 	</div>
-</div>
+<?php endif ?>

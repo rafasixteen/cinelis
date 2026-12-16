@@ -142,12 +142,18 @@ services:
             DB_NAME: ${DB_NAME:?Set DB_NAME}
             DB_USER: ${DB_USER:?Set DB_USER}
             DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+            MQTT_HOST: mosquitto
+            MQTT_PORT: ${MQTT_PORT:?Set MQTT_PORT}
+            MQTT_USERNAME: ${MQTT_USERNAME:?Set MQTT_USERNAME}
+            MQTT_PASSWORD: ${MQTT_PASSWORD:?Set MQTT_PASSWORD}
             FRONTOFFICE_COOKIE_VALIDATION_KEY: ${FRONTOFFICE_COOKIE_VALIDATION_KEY:?Set FRONTOFFICE_COOKIE_VALIDATION_KEY}
             CINELIS_APP_LABEL: Frontoffice
             CINELIS_APP_ORIGIN: ${CADDY_URL:?Set CADDY_URL}:${CADDY_HTTP_PORT:?Set CADDY_HTTP_PORT}/
         depends_on:
             postgres:
                 condition: service_healthy
+            mosquitto:
+                condition: service_started
         build:
             context: ../..
             dockerfile: infra/php-fpm/Dockerfile
