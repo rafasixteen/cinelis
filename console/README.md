@@ -11,9 +11,9 @@ application roles, permissions, and hierarchy.
 From the repository root:
 
 ```bash
-task migrate
-task migrate:status
-task migrate:create -- create_example_table
+cinelis migrate
+cinelis migrate status
+cinelis migrate create create_example_table
 ```
 
 These commands run the `console` service from `infra/dev/compose.yml`.

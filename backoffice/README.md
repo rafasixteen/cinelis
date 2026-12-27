@@ -28,7 +28,6 @@ backoffice/
 │   ├── layouts/
 │   └── ...
 ├── web/
-└── Taskfile.yml
 ```
 
 Controllers and views should contain backoffice-specific presentation logic.
@@ -45,7 +44,7 @@ From the repository root, start the shared Docker infrastructure and all
 development processes:
 
 ```bash
-task dev
+cinelis dev
 ```
 
 The backoffice is available through the Caddy path prefix:

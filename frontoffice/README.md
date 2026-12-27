@@ -26,7 +26,6 @@ frontoffice/
 │   ├── layouts/
 │   └── ...
 ├── web/
-└── Taskfile.yml
 ```
 
 ### Controllers
@@ -103,7 +102,7 @@ From the repository root, start the shared Docker infrastructure and all
 development processes:
 
 ```bash
-task dev
+cinelis dev
 ```
 
 The frontoffice is available at:

@@ -28,6 +28,7 @@ development; Caddy is the local HTTP entrypoint.
 Install the prerequisites from PowerShell:
 
 ```powershell
+winget install --id Microsoft.PowerShell --exact
 winget install --id jdx.mise --exact
 winget install --id Docker.DockerDesktop --exact
 winget install --id Git.Git --exact
@@ -45,8 +46,7 @@ if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE -Force |
 From the repository root:
 
 ```sh
-mise install
-composer install
+mise run setup
 ```
 
 For the Android developer TUI, provision its SDK packages after the general
@@ -70,7 +70,7 @@ Verify the toolchain:
 
 ```powershell
 mise doctor
-task --version
+mise tasks ls
 dekit --version
 php --version
 composer --version
@@ -78,10 +78,14 @@ composer --version
 
 ## Development
 
+After `mise install`, the Go developer CLI is available as `cinelis` in an
+activated shell. Use `mise exec -- cinelis --help` to list its commands without
+activating mise. The install hook builds the CLI from `tools/cli` into `bin/`.
+
 Start the full stack:
 
 ```powershell
-task dev
+cinelis dev
 ```
 
 Common commands:
@@ -89,29 +93,29 @@ Common commands:
 - Reattach to the dekit TUI:
 
     ```powershell
-    task dev:attach
+    cinelis dev attach
     ```
 
 - Stop the TUI and infrastructure:
 
     ```powershell
-    task dev:stop
+    cinelis dev stop
     ```
 
 - Start or inspect infrastructure:
 
     ```powershell
-    task infra:up
-    task infra:ps
-    task infra:logs
-    task infra:down
+    cinelis docker up -d --build --remove-orphans
+    cinelis docker ps
+    cinelis docker logs -f
+    cinelis docker down
     ```
 
 - Run migrations:
 
     ```powershell
-    task migrate
-    task migrate:create -- name
+    cinelis migrate
+    cinelis migrate create name
     ```
 
 - Initialize authentication and RBAC after migrations:
@@ -142,9 +146,9 @@ generated assets under `web/`.
 Before committing, run the relevant checks and make sure the stack starts:
 
 ```powershell
-task format:check
-task infra:up
-task migrate
+cinelis format --check
+cinelis docker up -d --build --remove-orphans
+cinelis migrate
 ```
 
 Do not commit `.env`, `vendor/`, runtime files, generated assets, or local IDE

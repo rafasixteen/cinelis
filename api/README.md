@@ -27,7 +27,6 @@ api/
 ├── models/
 ├── runtime/
 ├── web/
-└── Taskfile.yml
 ```
 
 The public web root is:
@@ -48,7 +47,7 @@ From the repository root, start the shared Docker infrastructure and all
 development processes:
 
 ```bash
-task dev
+cinelis dev
 ```
 
 The API is available through the Caddy path prefix:
