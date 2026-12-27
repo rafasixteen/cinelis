@@ -53,7 +53,7 @@ For the Android developer TUI, provision its SDK packages after the general
 setup:
 
 ```powershell
-task android:setup
+mise run android:setup
 ```
 
 The command leaves Android SDK license acceptance interactive.

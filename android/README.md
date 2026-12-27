@@ -27,8 +27,7 @@ Open the `android/` directory as the project. The project uses Java 17, Gradle 9
 From the command line:
 
 ```bash
-cd android
-JAVA_HOME=/opt/android-studio/jbr ./gradlew assembleDebug
+mise run android:build
 ```
 
 The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
@@ -36,14 +35,33 @@ The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 Run the local verification suite with:
 
 ```bash
-JAVA_HOME=/opt/android-studio/jbr ./gradlew testDebugUnitTest assembleDebug lintDebug
+mise run android:test
+mise run android:lint
+mise run android:build
 ```
 
 With an emulator or unlocked USB device connected:
 
 ```bash
-JAVA_HOME=/opt/android-studio/jbr ./gradlew connectedDebugAndroidTest
+mise run android:connected-test
 ```
+
+The Android developer workflow is managed by Mise. Install the Android SDK
+packages with `mise run android:setup`, inspect the environment with
+`mise run android:doctor`, and use the explicit device tasks:
+
+```text
+mise run android:devices
+mise run android:install --device <serial>
+mise run android:run --device <serial>
+mise run android:logs --device <serial>
+mise run android:stop --device <serial>
+mise run android:uninstall --device <serial>
+```
+
+`mise run android:run --avd <name>` starts and targets an Android Virtual
+Device. Release builds are available through `mise run android:build --release`
+and are intentionally unsigned.
 
 ## Demo flow
 
