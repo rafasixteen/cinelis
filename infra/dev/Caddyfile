@@ -8,6 +8,13 @@
 
 # Route the single local domain through the three PHP-FPM services.
 {$CADDY_URL} {
+	redir /docs /docs/ 308
+
+	handle_path /docs/* {
+		root * /srv/docs
+		file_server
+	}
+
 	# Proxy MQTT-over-WebSocket clients to the internal broker listener.
 	@mqtt path /mqtt /mqtt/*
 	handle @mqtt {

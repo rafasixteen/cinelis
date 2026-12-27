@@ -230,6 +230,7 @@ services:
             - ../../api/web:/var/www/cinelis/api/web:ro
             - ../../backoffice/web:/var/www/cinelis/backoffice/web:ro
             - ../../frontoffice/web:/var/www/cinelis/frontoffice/web:ro
+            - ../../docs:/srv/docs:ro
 
 volumes:
     postgres-data:

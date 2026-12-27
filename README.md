@@ -131,6 +131,7 @@ Local URLs:
 - <http://cinelis.localhost/> — frontoffice
 - <http://cinelis.localhost/admin/> — backoffice
 - <http://cinelis.localhost/api/> — API
+- <http://cinelis.localhost/docs/> — local documentation
 
 ## Conventions
 
