@@ -12,7 +12,6 @@ $finder = Finder::create()
 		__DIR__ . '/common',
 		__DIR__ . '/console',
 		__DIR__ . '/frontoffice',
-		__DIR__ . '/tests',
 	])
 	->exclude([
 		'runtime',

@@ -3,6 +3,7 @@ frontoffice/web/
 vendor/
 node_modules/
 android/**
+.vscode/
 tmp/
 temp/
 composer.lock
