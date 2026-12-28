@@ -35,6 +35,11 @@ func ConfigureHelp(root *cobra.Command) {
 	})
 }
 
+// WantsHelp reports whether a passthrough command should show its own help.
+func WantsHelp(args []string) bool {
+	return len(args) == 0 || (len(args) == 1 && (args[0] == "--help" || args[0] == "-h"))
+}
+
 // CommandExamples formats command examples for Cobra's help output.
 func CommandExamples(commands ...string) string {
 	lines := make([]string, len(commands))

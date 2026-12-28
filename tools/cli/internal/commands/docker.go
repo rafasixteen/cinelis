@@ -25,7 +25,7 @@ func newDockerCommand() *cobra.Command {
 			"cinelis docker staging config",
 		),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if len(args) == 0 || (len(args) == 1 && (args[0] == "--help" || args[0] == "-h")) {
+			if helpers.WantsHelp(args) {
 				return cmd.Help()
 			}
 

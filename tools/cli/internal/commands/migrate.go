@@ -50,6 +50,7 @@ func newMigrateCommand() *cobra.Command {
 			if strings.TrimSpace(args[0]) == "" {
 				return errors.New("migration name is required")
 			}
+			
 			return runMigration(cmd, "migrate/create", args[0])
 		},
 	})
@@ -58,6 +59,6 @@ func newMigrateCommand() *cobra.Command {
 }
 
 func runMigration(cmd *cobra.Command, args ...string) error {
-	composeArgs := append([]string{"dev", "run", "--rm", "--no-deps", "console", "php", "yii"}, args...)
-	return runCompose(cmd, composeArgs...)
+	consoleArgs := append([]string{"php", "yii"}, args...)
+	return runConsole(cmd, consoleArgs...)
 }

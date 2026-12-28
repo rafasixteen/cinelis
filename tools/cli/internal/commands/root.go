@@ -30,10 +30,13 @@ func NewRootCommand() *cobra.Command {
 	docker := newDockerCommand()
 	docker.GroupID = "infrastructure"
 
+	console := newConsoleCommand()
+	console.GroupID = "infrastructure"
+
 	migrate := newMigrateCommand()
 	migrate.GroupID = "database"
 
-	root.AddCommand(dev, format, docker, migrate)
+	root.AddCommand(dev, format, docker, console, migrate)
 
 	root.SetCompletionCommandGroupID("other")
 	root.SetHelpCommandGroupID("other")
