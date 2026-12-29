@@ -27,41 +27,42 @@ Open the `android/` directory as the project. The project uses Java 17, Gradle 9
 From the command line:
 
 ```bash
-mise run android:build
+cinelis android build
 ```
 
 The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 
+Run `cinelis android fmt` to format Java sources under `app/src` or
+`cinelis android fmt --check` to report formatting differences. The Spotless
+rules in [`build.gradle`](build.gradle) use google-java-format's AOSP style.
+
 Run the local verification suite with:
 
 ```bash
-mise run android:test
-mise run android:lint
-mise run android:build
+cinelis android test
+cinelis android build
 ```
 
-With an emulator or unlocked USB device connected:
-
-```bash
-mise run android:connected-test
-```
-
-The Android developer workflow is managed by Mise. Install the Android SDK
-packages with `mise run android:setup`, inspect the environment with
-`mise run android:doctor`, and use the explicit device tasks:
+Mise manages the Android toolchain. Install the Android SDK
+packages with `cinelis android setup`, inspect the environment with
+`cinelis android doctor`, and use the device commands:
 
 ```text
-mise run android:devices
-mise run android:install --device <serial>
-mise run android:run --device <serial>
-mise run android:logs --device <serial>
-mise run android:stop --device <serial>
-mise run android:uninstall --device <serial>
+cinelis android install --device <serial>
+cinelis android run --device <serial>
+cinelis android uninstall --device <serial>
 ```
 
-`mise run android:run --avd <name>` starts and targets an Android Virtual
-Device. Release builds are available through `mise run android:build --release`
+`cinelis android run --avd <name>` starts and targets an Android Virtual
+Device. Release builds are available through `cinelis android build --release`
 and are intentionally unsigned.
+
+Pass extra Gradle arguments after `--`, for example:
+
+```bash
+cinelis android build --release -- --stacktrace
+cinelis android run --device <serial> -- --stacktrace
+```
 
 ## Demo flow
 

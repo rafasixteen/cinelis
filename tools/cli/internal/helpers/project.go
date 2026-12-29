@@ -11,8 +11,8 @@ import (
 
 const composeFile = "infra/dev/compose.yml"
 
-// findProjectRoot finds the development Compose file from any project subdirectory.
-func findProjectRoot() (string, error) {
+// ProjectRoot finds the development Compose file from any project subdirectory.
+func ProjectRoot() (string, error) {
 	directory, err := os.Getwd()
 	if err != nil {
 		return "", err
@@ -37,7 +37,7 @@ func findProjectRoot() (string, error) {
 
 // ProjectProcess prepares a process in the repository root with the CLI streams.
 func ProjectProcess(cmd *cobra.Command, name string, args ...string) (*exec.Cmd, error) {
-	root, err := findProjectRoot()
+	root, err := ProjectRoot()
 	if err != nil {
 		return nil, err
 	}

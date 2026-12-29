@@ -43,17 +43,25 @@ if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE -Force |
 
 ## Setup
 
-From the repository root:
+From the repository root, install the development tools and PHP dependencies:
 
 ```sh
-mise run setup
+mise install
+docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/app" --workdir /app composer:2 install
 ```
 
-For the Android developer TUI, provision its SDK packages after the general
+On Windows PowerShell, run:
+
+```powershell
+mise install
+docker run --rm --volume "${PWD}:/app" --workdir /app composer:2 install
+```
+
+For Android development, provision its SDK packages after the general
 setup:
 
 ```powershell
-mise run android:setup
+cinelis android setup
 ```
 
 The command leaves Android SDK license acceptance interactive.
@@ -70,7 +78,7 @@ Verify the toolchain:
 
 ```powershell
 mise doctor
-mise tasks ls
+cinelis --help
 dekit --version
 php --version
 composer --version

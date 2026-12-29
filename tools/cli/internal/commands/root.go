@@ -24,6 +24,9 @@ func NewRootCommand() *cobra.Command {
 	dev := newDevCommand()
 	dev.GroupID = "development"
 
+	android := newAndroidCommand()
+	android.GroupID = "development"
+
 	format := newFormatCommand()
 	format.GroupID = "development"
 
@@ -36,7 +39,7 @@ func NewRootCommand() *cobra.Command {
 	migrate := newMigrateCommand()
 	migrate.GroupID = "database"
 
-	root.AddCommand(dev, format, docker, console, migrate)
+	root.AddCommand(dev, android, format, docker, console, migrate)
 
 	root.SetCompletionCommandGroupID("other")
 	root.SetHelpCommandGroupID("other")
