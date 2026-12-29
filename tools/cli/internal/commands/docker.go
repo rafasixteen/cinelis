@@ -21,6 +21,7 @@ func newDockerCommand() *cobra.Command {
 		Example: helpers.CommandExamples(
 			"cinelis docker ps",
 			"cinelis docker dev up -d",
+			"cinelis docker dev logs --follow --tail=100 api",
 			"cinelis docker prod logs -f api",
 			"cinelis docker staging config",
 		),

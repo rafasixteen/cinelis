@@ -11,6 +11,7 @@ func newConsoleCommand() *cobra.Command {
 		Short:              "Run a command in the development console container",
 		DisableFlagParsing: true,
 		Example: helpers.CommandExamples(
+			"cinelis console php --version",
 			"cinelis console php yii rbac/init",
 			"cinelis console php yii rbac/create-admin admin@example.com password Admin",
 		),
