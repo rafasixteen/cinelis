@@ -1,9 +1,9 @@
 @layer base {
     :root {
-        --sidebar: hsl(40 10% 12%);
-        --sidebar-foreground: hsl(40 10% 94%);
-        --sidebar-muted: hsl(40 10% 64%);
-        --sidebar-primary: #5eead4;
+        --sidebar: #0b1a2b;
+        --sidebar-foreground: #eef1f7;
+        --sidebar-muted: #b7c9dc;
+        --sidebar-primary: #b7c9dc;
     }
 
     * {

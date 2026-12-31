@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="success_surface">#D0EBDD</color>
-    <color name="background">#F6F5F4</color>
-    <color name="foreground">#161512</color>
-    <color name="card">#EDEBE9</color>
-    <color name="primary">#0F766E</color>
-    <color name="primary_foreground">#FFFFFF</color>
-    <color name="secondary">#E3E1DD</color>
-    <color name="muted">#F1F0EE</color>
-    <color name="muted_foreground">#625C50</color>
-    <color name="border">#D6D3CD</color>
+    <color name="background">#EEF1F7</color>
+    <color name="foreground">#05080F</color>
+    <color name="card">#EEF1F7</color>
+    <color name="primary">#1D4766</color>
+    <color name="primary_foreground">#EEF1F7</color>
+    <color name="secondary">#B7C9DC</color>
+    <color name="muted">#EEF1F7</color>
+    <color name="muted_foreground">#1D4766</color>
+    <color name="border">#B7C9DC</color>
     <color name="success">#4CF090</color>
     <color name="warning">#F0994C</color>
     <color name="danger">#F0594C</color>

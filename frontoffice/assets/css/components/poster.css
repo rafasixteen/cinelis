@@ -1,12 +1,12 @@
 @layer components {
     .poster {
-        --poster-background: #2d2a25;
-        --poster-foreground: #f1f0ee;
-        --poster-muted: #b6b0a5;
-        --poster-border: #433f37;
-        --poster-accent: #5eead4;
-        --poster-bar: #22201c;
-        --poster-bar-deep: #161512;
+        --poster-background: #0b1a2b;
+        --poster-foreground: #eef1f7;
+        --poster-muted: #b7c9dc;
+        --poster-border: #1d4766;
+        --poster-accent: #b7c9dc;
+        --poster-bar: #0b1a2b;
+        --poster-bar-deep: #05080f;
         color: var(--poster-foreground);
         overflow: hidden;
         position: relative;

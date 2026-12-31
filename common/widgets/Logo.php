@@ -23,7 +23,7 @@ final class Logo extends PrimitiveWidget
 
 		foreach ($variants as $variant) {
 			$images .= Html::img(
-				$asset->baseUrl.'/cinelis-logo-'.$variant.'.svg',
+				$asset->baseUrl.'/logo-with-wordmark-'.$variant.'.svg',
 				[
 					'alt' => 'CineLis',
 					'width' => 296,
