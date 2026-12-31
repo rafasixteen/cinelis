@@ -13,9 +13,23 @@ public final class Seat {
         this.status = status;
     }
 
-    public String getId() { return id; }
-    public String getRow() { return row; }
-    public int getNumber() { return number; }
-    public String getStatus() { return status; }
-    public String getLabel() { return row + number; }
+    public String getId() {
+        return id;
+    }
+
+    public String getRow() {
+        return row;
+    }
+
+    public int getNumber() {
+        return number;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public String getLabel() {
+        return row + number;
+    }
 }

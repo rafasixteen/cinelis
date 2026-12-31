@@ -17,8 +17,19 @@ public final class Order {
         this.tickets = Collections.unmodifiableList(new ArrayList<>(tickets));
     }
 
-    public String getId() { return id; }
-    public double getTotal() { return total; }
-    public String getCreatedAt() { return createdAt; }
-    public List<Ticket> getTickets() { return tickets; }
+    public String getId() {
+        return id;
+    }
+
+    public double getTotal() {
+        return total;
+    }
+
+    public String getCreatedAt() {
+        return createdAt;
+    }
+
+    public List<Ticket> getTickets() {
+        return tickets;
+    }
 }
