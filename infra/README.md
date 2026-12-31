@@ -34,7 +34,8 @@ This runs:
 docker compose -f infra/dev/compose.yml up -d --build --remove-orphans
 ```
 
-The development stack provides PostgreSQL on `127.0.0.1`, source bind mounts,
+The development stack provides PostgreSQL on `127.0.0.1` at `DB_PORT` (default
+`5433` in `.env.example`), source bind mounts,
 Composer development dependencies, Gii support, local HTTP through Caddy, and
 the repository documentation at `/docs/`.
 

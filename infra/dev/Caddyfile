@@ -6,8 +6,7 @@
 	admin off
 }
 
-# Route the single local domain through the three PHP-FPM services.
-{$CADDY_URL} {
+{$CADDY_URL}, localhost {
 	redir /docs /docs/ 308
 
 	handle_path /docs/* {
