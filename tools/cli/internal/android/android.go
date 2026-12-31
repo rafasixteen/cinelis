@@ -6,11 +6,12 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 )
 
 const (
-	applicationID = "com.cinelis.app"
-	activity      = "cinelis/.MainActivity"
+	applicationID     = "com.cinelis.app"
+	launcherComponent = applicationID + "/cinelis.MainActivity"
 )
 
 // Backend runs Android tools from the repository at Root using the caller's streams.
@@ -81,12 +82,7 @@ func (b *Backend) Run(ctx context.Context, options RunOptions) error {
 		return err
 	}
 
-	if err := b.command(ctx, "adb", "-s", serial, "shell", "am", "start", "-n", activity).Run(); err != nil {
-		return err
-	}
-
-	fmt.Fprintf(b.Out, "Launched %s on %s.\n", applicationID, serial)
-	return nil
+	return b.launch(ctx, serial)
 }
 
 // Uninstall removes the app and its data from an online device.
@@ -107,4 +103,22 @@ func (b *Backend) install(ctx context.Context, serial, apk string) error {
 	}
 
 	return b.command(ctx, "adb", "-s", serial, "install", "-r", apk).Run()
+}
+
+func (b *Backend) launch(ctx context.Context, serial string) error {
+	output, err := b.output(ctx, "adb", "-s", serial, "shell", "am", "start", "-W", "-n", launcherComponent)
+	fmt.Fprint(b.Out, output)
+	if err != nil {
+		return fmt.Errorf("launch %s on %s: %w", applicationID, serial, err)
+	}
+
+	// Activity Manager can print a launch error while adb still exits with code zero.
+	for line := range strings.SplitSeq(output, "\n") {
+		if strings.TrimSpace(line) == "Status: ok" {
+			fmt.Fprintf(b.Out, "Launched %s on %s.\n", applicationID, serial)
+			return nil
+		}
+	}
+
+	return fmt.Errorf("Android did not confirm launch of %s on %s", applicationID, serial)
 }
