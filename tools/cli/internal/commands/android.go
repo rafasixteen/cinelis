@@ -34,7 +34,6 @@ func newAndroidCommand() *cobra.Command {
 	root.AddCommand(
 		newAndroidTask("setup", "Install Android SDK packages and accept licenses", (*android.Backend).Setup),
 		newAndroidTask("doctor", "Check Android development tooling", (*android.Backend).Doctor),
-		newAndroidTask("test", "Run Android unit tests", (*android.Backend).Test),
 	)
 
 	var checkFormatting bool
@@ -102,6 +101,35 @@ func newAndroidCommand() *cobra.Command {
 	install.Flags().StringVarP(&installDevice, "device", "d", "", "Target Android device serial")
 
 	root.AddCommand(install)
+
+	var reverseDevice string
+	var devicePort int
+	var hostPort int
+	reverse := &cobra.Command{
+		Use:   "reverse",
+		Short: "Forward an Android device port to the development host",
+		Example: helpers.CommandExamples(
+			"cinelis android reverse",
+			"cinelis android reverse -dp 3001 -hp 3001",
+			"cinelis android reverse --device-port 3001 --host-port 3001",
+			"cinelis android reverse --device emulator-5554 --device-port 8080 --host-port 80",
+		),
+		Args: cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			b, err := androidBackend(cmd)
+			if err != nil {
+				return err
+			}
+
+			return b.Reverse(cmd.Context(), reverseDevice, devicePort, hostPort)
+		},
+	}
+
+	reverse.Flags().StringVarP(&reverseDevice, "device", "d", "", "Target Android device serial")
+	reverse.Flags().IntVar(&devicePort, "device-port", 8080, "TCP port on the Android device (alias: -dp)")
+	reverse.Flags().IntVar(&hostPort, "host-port", 80, "TCP port on the development host (alias: -hp)")
+
+	root.AddCommand(reverse)
 
 	var opts android.RunOptions
 	var debug bool
