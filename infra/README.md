@@ -15,7 +15,6 @@ infra/
 ├── php-fpm/
 │   ├── Dockerfile
 │   └── entrypoint.sh
-└── Taskfile.yml
 ```
 
 Neither stack extends or overrides another Compose file. Each Compose file
@@ -26,38 +25,35 @@ defines its own services, volumes, builds, environment, and dependencies.
 From the repository root:
 
 ```bash
-task infra:up
+cinelis docker up -d --build --remove-orphans
 ```
 
 This runs:
 
 ```bash
-docker compose \
-    --env-file .env \
-    -f infra/dev/compose.yml \
-    up -d --build
+docker compose -f infra/dev/compose.yml up -d --build --remove-orphans
 ```
 
-The development stack provides PostgreSQL on `127.0.0.1`, source bind mounts,
-Composer development dependencies, Gii support, and local HTTP through Caddy.
+The development stack provides PostgreSQL on `127.0.0.1` at `DB_PORT` (default
+`5433` in `.env.example`), source bind mounts,
+Composer development dependencies, Gii support, local HTTP through Caddy, and
+the repository documentation at `/docs/`.
 
-Use the infrastructure tasks for status, logs, restart, and shutdown. The
-restart task also recreates the generated frontoffice asset volume so changes
-to JavaScript, CSS, and fonts are republished:
+Use the Compose passthrough for status, logs, restart, and shutdown:
 
 ```bash
-task infra:ps
-task infra:logs
-task infra:restart
-task infra:down
+cinelis docker ps
+cinelis docker logs -f
+cinelis docker restart
+cinelis docker down
 ```
 
 Database operations run inside the development console container:
 
 ```bash
-task migrate
-task migrate:status
-task migrate:create -- name
+cinelis migrate
+cinelis migrate status
+cinelis migrate create name
 ```
 
 ## Production

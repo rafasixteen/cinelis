@@ -12,7 +12,7 @@ info:
 servers:
     - url: https://api.cinelis.pt/v1
       description: Produção
-    - url: http://localhost:8080/v1
+    - url: http://cinelis.localhost/api/v1
       description: Desenvolvimento local
 tags:
     - name: Authentication

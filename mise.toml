@@ -2,12 +2,11 @@
 "vfox:php" = "https://github.com/verzly/mise-php#a1ec784187025a3ae21965553b06e56bdab2cb5a"
 
 [tools]
+go = "1.27.3"
+"go:golang.org/x/tools/gopls" = "0.23.0"
 php = "8.4"
-go = "latest"
 java = "17"
 android-sdk = "23.0"
-"aqua:Genymobile/scrcpy" = "5.0.1"
-task = "latest"
 dekit = "0.10.2"
 node = "24"
 
@@ -16,3 +15,19 @@ node = "24"
 
 [env]
 _.file = ".env"
+_.path = "{{config_root}}/bin"
+GOBIN = "{{config_root}}/bin"
+ANDROID_HOME = "{{env.HOME}}/.local/share/android-sdk"
+ANDROID_SDK_ROOT = "{{env.HOME}}/.local/share/android-sdk"
+ANDROID_AVD_HOME = "{{env.HOME}}/.config/.android/avd"
+ANDROID_API_LEVEL = "37"
+ANDROID_BUILD_TOOLS = "37.0.0"
+
+[hooks]
+postinstall = '''
+{%- if os() == "windows" -%}
+go -C tools/cli build -o "%GOBIN%/cinelis.exe" .
+{%- else -%}
+go -C tools/cli build -o "$GOBIN/cinelis" .
+{%- endif -%}
+'''

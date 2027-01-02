@@ -11,14 +11,26 @@ application roles, permissions, and hierarchy.
 From the repository root:
 
 ```bash
-task migrate
-task migrate:status
-task migrate:create -- create_example_table
+cinelis migrate
+cinelis migrate status
+cinelis migrate create create_example_table
 ```
 
 These commands run the `console` service from `infra/dev/compose.yml`.
 Migration files are written back to the repository through the development
 console bind mount.
+
+Run other commands in the same short-lived development console container with
+`cinelis console`. For example, after running migrations, initialize roles and
+create an administrator:
+
+```bash
+cinelis console php yii rbac/init
+cinelis console php yii rbac/create-admin admin@example.com 'your-password' 'Admin Name'
+```
+
+The database must already be running. `cinelis console` forwards the command and
+its arguments to the container; it does not start dependent services.
 
 ## Production
 
